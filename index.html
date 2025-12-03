@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Эзотерический Портрет: Эльвира</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --gold: #d4af37;
+            --deep-purple: #1a0b2e;
+            --mystic-bg: #0f0518;
+        }
+        
+        body {
+            background-color: var(--mystic-bg);
+            color: #e2e8f0;
+            font-family: 'Cormorant Garamond', serif;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(76, 29, 149, 0.2) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(124, 58, 237, 0.15) 0%, transparent 20%);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+        }
+
+        .text-body {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Animated Stars Background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite ease-in-out;
+            opacity: 0;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 0.8; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.5); }
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(30, 20, 50, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.5);
+            box-shadow: 0 10px 40px rgba(124, 58, 237, 0.2);
+        }
+
+        /* Tarot Card Animation */
+        .tarot-card {
+            perspective: 1000px;
+            cursor: pointer;
+            height: 400px;
+        }
+
+        .tarot-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .tarot-card:hover .tarot-inner {
+            transform: rotateY(180deg);
+        }
+
+        .tarot-front, .tarot-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            border: 2px solid var(--gold);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .tarot-front {
+            background: linear-gradient(135deg, #1a0b2e 0%, #2d1b4e 100%);
+            background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23d4af37' fill-opacity='0.1' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='3'/%3E%3Ccircle cx='13' cy='13' r='3'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .tarot-back {
+            background: #0f0518;
+            transform: rotateY(180deg);
+            overflow-y: auto;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 40px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Stars Background Script -->
+    <div class="stars" id="starsContainer"></div>
+
+    <!-- Header / Hero -->
+    <header class="min-h-screen flex flex-col justify-center items-center text-center px-4 relative">
+        <div class="absolute top-0 left-0 w-full h-full bg-[url('https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=2094&auto=format&fit=crop')] bg-cover bg-center opacity-10 z-[-1]"></div>
+        
+        <div class="mb-6 animate-pulse text-amber-300">
+            <i class="fas fa-moon text-4xl mb-4"></i>
+        </div>
+        
+        <h1 class="text-5xl md:text-7xl font-bold mb-4 tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-amber-500">
+            ЭЛЬВИРА
+        </h1>
+        
+        <div class="text-xl md:text-2xl text-amber-100/80 mb-8 font-light tracking-widest">
+            16.03.2004 <span class="mx-2 text-amber-500">•</span> 10:05 <span class="mx-2 text-amber-500">•</span> МОСКВА
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl w-full mt-8">
+            <div class="glass-card p-6 rounded-lg text-center">
+                <div class="text-amber-400 text-3xl mb-2"><i class="fas fa-sun"></i></div>
+                <h3 class="text-xl">Солнце в Рыбах</h3>
+                <p class="text-sm text-gray-300 mt-2 text-body">Интуиция, глубина, эмпатия</p>
+            </div>
+            <div class="glass-card p-6 rounded-lg text-center">
+                <div class="text-amber-400 text-3xl mb-2"><i class="fas fa-moon"></i></div>
+                <h3 class="text-xl">Луна в Козероге</h3>
+                <p class="text-sm text-gray-300 mt-2 text-body">Сдержанность, амбиции, контроль</p>
+            </div>
+            <div class="glass-card p-6 rounded-lg text-center">
+                <div class="text-amber-400 text-3xl mb-2"><i class="fas fa-arrow-up"></i></div>
+                <h3 class="text-xl">Асц. в Близнецах</h3>
+                <p class="text-sm text-gray-300 mt-2 text-body">Коммуникация, легкость, интеллект</p>
+            </div>
+        </div>
+
+        <div class="mt-16 animate-bounce text-amber-200">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 pb-20">
+        
+        <!-- SECTION 1: NATAL CHART -->
+        <section class="mb-20">
+            <h2 class="text-4xl text-center mb-10"><span class="border-b-2 border-amber-500/30 pb-2">Астрологический Портрет</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                <div class="glass-card p-8 rounded-xl">
+                    <h3 class="text-2xl mb-4 text-amber-200">Главное противоречие силы</h3>
+                    <p class="text-lg leading-relaxed text-gray-300 mb-4 text-body">
+                        Эльвира, ваша карта показывает уникальное сочетание. Ваше <strong>Солнце в Рыбах</strong> дает вам невероятную чувствительность, творческий дар и умение «считывать» людей без слов. Вы — мистик от природы.
+                    </p>
+                    <p class="text-lg leading-relaxed text-gray-300 text-body">
+                        Однако ваша <strong>Луна в Козероге</strong> (при рождении в 10:05 утра) дает вам жесткий внутренний стержень. Вы не просто мечтатель — вы стратег. Там, где другие Рыбы тонут в эмоциях, вы строите дамбы и управляете потоком. Ваша задача — объединить эти полярности: использовать интуицию для достижения конкретных, материальных карьерных целей.
+                    </p>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center p-4 glass-card rounded-lg">
+                        <div class="w-12 h-12 bg-amber-500/10 rounded-full flex items-center justify-center text-amber-400 mr-4">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-amber-100">Карьера (MC в Водолее)</h4>
+                            <p class="text-sm text-gray-400 text-body">Вам подходят нестандартные профессии, IT, астрология, авиация или фриланс. Свобода графика для вас критична.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-4 glass-card rounded-lg">
+                        <div class="w-12 h-12 bg-amber-500/10 rounded-full flex items-center justify-center text-amber-400 mr-4">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-amber-100">Любовь (Венера в Тельце)</h4>
+                            <p class="text-sm text-gray-400 text-body">В чувствах вы стабильны, цените комфорт, тактильность и подарки. Вам нужен надежный партнер, а не драма.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- SECTION 2: DESTINY MATRIX -->
+        <section class="mb-20">
+            <h2 class="text-4xl text-center mb-10"><span class="border-b-2 border-amber-500/30 pb-2">Матрица Судьбы</span></h2>
+            <p class="text-center text-gray-400 mb-10 max-w-2xl mx-auto text-body">
+                Дата рождения 16.03.2004 несет мощные вибрации Арканов Таро.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="glass-card p-8 rounded-xl text-center relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-amber-500/10 rounded-bl-full"></div>
+                    <div class="text-5xl text-amber-500 font-bold mb-4">16</div>
+                    <h3 class="text-2xl mb-2">Энергия Личности</h3>
+                    <div class="text-xs uppercase tracking-widest text-amber-300 mb-4">Аркан "Башня"</div>
+                    <p class="text-gray-300 text-sm text-body">
+                        Ваш ресурс — духовное пробуждение. Вы — человек, который может пережить любой кризис и построить всё заново. Ваша сила в отказе от материальных привязок. Вы — строитель нового мира.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card p-8 rounded-xl text-center relative overflow-hidden group border-amber-500/50">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-purple-500/10 rounded-bl-full"></div>
+                    <div class="text-5xl text-purple-400 font-bold mb-4">7</div>
+                    <h3 class="text-2xl mb-2">Зона Комфорта</h3>
+                    <div class="text-xs uppercase tracking-widest text-purple-300 mb-4">Аркан "Колесница"</div>
+                    <p class="text-gray-300 text-sm text-body">
+                        (Расчет: 16+3+6 = 25 -> 7). Ваша душа отдыхает в движении. Путешествия, вождение авто, постановка амбициозных целей и лидерство — это то, что наполняет вас энергией. Вам нельзя застаиваться.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card p-8 rounded-xl text-center relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-amber-500/10 rounded-bl-full"></div>
+                    <div class="text-5xl text-amber-500 font-bold mb-4">6</div>
+                    <h3 class="text-2xl mb-2">Карма Года</h3>
+                    <div class="text-xs uppercase tracking-widest text-amber-300 mb-4">Аркан "Влюбленные"</div>
+                    <p class="text-gray-300 text-sm text-body">
+                        Ваш урок — научиться делать выбор сердцем, а не только разумом. Также это энергия красоты, общения и партнерства. Вам важно любить то, что вы делаете.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- SECTION 3: TAROT SPREAD -->
+        <section>
+            <h2 class="text-4xl text-center mb-4"><span class="border-b-2 border-amber-500/30 pb-2">Расклад Таро</span></h2>
+            <p class="text-center text-gray-400 mb-12 text-body">Я задал картам вопрос: "На что Эльвире обратить внимание прямо сейчас?"</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Tarot Card 1 -->
+                <div class="tarot-card group">
+                    <div class="tarot-inner">
+                        <div class="tarot-front">
+                            <i class="fas fa-star text-6xl text-amber-400 mb-4"></i>
+                            <h3 class="text-2xl text-amber-200">Ситуация</h3>
+                            <p class="text-xs mt-2 text-amber-500/80">Наведите, чтобы открыть</p>
+                        </div>
+                        <div class="tarot-back">
+                            <h3 class="text-xl text-amber-400 mb-2">Звезда (XVII)</h3>
+                            <div class="w-full h-px bg-amber-500/30 mb-4"></div>
+                            <p class="text-sm text-gray-200 text-body leading-relaxed px-2">
+                                Вы находитесь в периоде исцеления и надежды. Звезда говорит о том, что у вас есть мечта, которая кажется далекой, но она достижима. Сейчас время строить долгосрочные планы и верить в свою высшую миссию. Вы под защитой высших сил.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarot Card 2 -->
+                <div class="tarot-card group">
+                    <div class="tarot-inner">
+                        <div class="tarot-front">
+                            <i class="fas fa-bolt text-6xl text-amber-400 mb-4"></i>
+                            <h3 class="text-2xl text-amber-200">Вызов</h3>
+                            <p class="text-xs mt-2 text-amber-500/80">Наведите, чтобы открыть</p>
+                        </div>
+                        <div class="tarot-back">
+                            <h3 class="text-xl text-amber-400 mb-2">Туз Мечей</h3>
+                            <div class="w-full h-px bg-amber-500/30 mb-4"></div>
+                            <p class="text-sm text-gray-200 text-body leading-relaxed px-2">
+                                Ваш вызов — ясность мысли. Вам нужно отсечь лишнее: ложные связи, навязанные идеи. Туз Мечей требует решительности. Примите решение холодной головой (ваша Луна в Козероге поможет), даже если оно кажется резким.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarot Card 3 -->
+                <div class="tarot-card group">
+                    <div class="tarot-inner">
+                        <div class="tarot-front">
+                            <i class="fas fa-scroll text-6xl text-amber-400 mb-4"></i>
+                            <h3 class="text-2xl text-amber-200">Совет</h3>
+                            <p class="text-xs mt-2 text-amber-500/80">Наведите, чтобы открыть</p>
+                        </div>
+                        <div class="tarot-back">
+                            <h3 class="text-xl text-amber-400 mb-2">Жрица (II)</h3>
+                            <div class="w-full h-px bg-amber-500/30 mb-4"></div>
+                            <p class="text-sm text-gray-200 text-body leading-relaxed px-2">
+                                Доверяйте только интуиции. Не всё сейчас лежит на поверхности. У вас есть тайные знания или скрытые таланты, которые нужно развивать. Помолчите о своих планах, пока они не созреют. Слушайте сны.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-10 text-amber-500/40 text-sm">
+        <p>&copy; 2025 Mystical Arts. Сделано специально для Эльвиры.</p>
+        <div class="mt-2 text-xl space-x-4">
+            <i class="fab fa-instagram hover:text-amber-500 cursor-pointer transition"></i>
+            <i class="fab fa-telegram hover:text-amber-500 cursor-pointer transition"></i>
+        </div>
+    </footer>
+
+    <script>
+        // Star generation script
+        const starsContainer = document.getElementById('starsContainer');
+        const starCount = 100;
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            
+            // Random positioning
+            const x = Math.random() * 100;
+            const y = Math.random() * 100;
+            const size = Math.random() * 3;
+            const duration = Math.random() * 3 + 2; // 2 to 5 seconds
+            const delay = Math.random() * 5;
+
+            star.style.left = `${x}%`;
+            star.style.top = `${y}%`;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.setProperty('--duration', `${duration}s`);
+            star.style.animationDelay = `${delay}s`;
+
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>
